@@ -1,0 +1,1 @@
+## “I built a platform called Postify where authenticated users can create and manage their posts with pagination.”
