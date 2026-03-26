@@ -1,18 +1,11 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import CreatePost from "./pages/CreatePost";
-import Dashboard from "./pages/Dashboard";
-import EditPost from "./pages/EditPost";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/create" element={<CreatePost />} />
-        <Route path="/edit/:id" element={<EditPost />} />
-      </Routes>
-    </BrowserRouter>
+    <>
+      {/* your routes */}
+      <ToastContainer />
+    </>
   );
 }
-
-export default App;
