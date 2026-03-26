@@ -1,31 +1,14 @@
-import { useState } from "react";
-import API from "../api/axios";
+import { toast } from "react-toastify";
 
-export default function CreatePost() {
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+const handleSubmit = async () => {
+  try {
+    await API.post("/posts", { title, content });
 
-  const handleSubmit = async () => {
-    try {
-      await API.post("/posts", { title, content });
-      alert("Post created");
-    } catch {
-      alert("Error creating post");
-    }
-  };
+    toast.success("Post created successfully");
+  } catch (err) {
+    const message =
+      err.response?.data?.message || "Something went wrong";
 
-  return (
-    <div>
-      <h2>Create Post</h2>
-      <input
-        placeholder="Title"
-        onChange={(e) => setTitle(e.target.value)}
-      />
-      <textarea
-        placeholder="Content"
-        onChange={(e) => setContent(e.target.value)}
-      />
-      <button onClick={handleSubmit}>Create</button>
-    </div>
-  );
-}
+    toast.error(message); // ✅ SHOW ERROR
+  }
+};

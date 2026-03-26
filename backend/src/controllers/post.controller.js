@@ -1,39 +1,59 @@
-import Post from "../models/post.model.js";
-
-export const createPost = async (req, res) => {
+// ✅ GET SINGLE POST (for edit)
+export const getPostById = async (req, res) => {
   try {
-    const post = await Post.create({
-      title: req.body.title,
-      content: req.body.content,
-      user: req.userId,
-    });
+    const post = await Post.findById(req.params.id);
 
-    res.status(201).json(post);
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    // 🔐 ownership check
+    if (post.user.toString() !== req.userId) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
+
+    res.json(post);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 };
 
-export const getPosts = async (req, res) => {
+
+// ✅ UPDATE POST
+export const updatePost = async (req, res) => {
   try {
-    const page = Number(req.query.page) || 1;
-    const limit = Number(req.query.limit) || 5;
+    const post = await Post.findById(req.params.id);
 
-    const skip = (page - 1) * limit;
+    if (!post) return res.status(404).json({ message: "Post not found" });
 
-    const total = await Post.countDocuments({ user: req.userId });
+    if (post.user.toString() !== req.userId) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
 
-    const posts = await Post.find({ user: req.userId })
-      .skip(skip)
-      .limit(limit)
-      .sort({ createdAt: -1 });
+    post.title = req.body.title || post.title;
+    post.content = req.body.content || post.content;
 
-    res.json({
-      data: posts,
-      currentPage: page,
-      totalPages: Math.ceil(total / limit),
-      totalItems: total,
-    });
+    await post.save();
+
+    res.json(post);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+
+// ✅ DELETE POST
+export const deletePost = async (req, res) => {
+  try {
+    const post = await Post.findById(req.params.id);
+
+    if (!post) return res.status(404).json({ message: "Post not found" });
+
+    if (post.user.toString() !== req.userId) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
+
+    await post.deleteOne();
+
+    res.json({ message: "Post deleted successfully" });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

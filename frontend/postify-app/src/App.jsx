@@ -1,13 +1,11 @@
-import CreatePost from "./pages/CreatePost";
-import Dashboard from "./pages/Dashboard";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
     <>
-      <CreatePost />
-      <Dashboard />
+      {/* your routes */}
+      <ToastContainer />
     </>
   );
 }
-
-export default App;
